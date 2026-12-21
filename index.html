@@ -224,27 +224,12 @@
     </footer>
 
 <script>
-const db={
-  eau:{q:"Où se situe la fuite d'eau ?",o:[["Siphon sous évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet qui goutte","robinet-goutte.html"]]},
-  elec:{q:"Quel problème électrique rencontrez-vous ?",o:[["Disjoncteur qui saute","disjoncteur-saute.html"],["Panne de courant","disjoncteur-saute.html"]]}
-};
+const db={eau:{q:"Où est la fuite ?",o:[["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},elec:{q:"Quel souci électrique ?",o:[["Disjoncteur","disjoncteur-saute.html"]]}};
 function filterCategory(c){document.querySelectorAll('.card').forEach(e=>e.style.display=(c==='all'||e.classList.contains(c))?'flex':'none');document.getElementById('resetBtn').style.display=(c==='all')?'none':'block';}
 function addMsg(h,u){const b=document.getElementById('chatMessages');b.innerHTML+=`<div class="msg ${u?'msg-user':'msg-bot'}">${h}</div>`;b.scrollTop=b.scrollHeight;}
 function diagStep(k){filterCategory(k);const d=db[k];addMsg(`${d.q}<div class="ai-quick-btns">${d.o.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]} →</button>`).join('')}</div>`,false);}
 function sendQuick(t){document.getElementById('userInput').value=t;handleUserMessage();}
-function handleUserMessage(){
-  const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;
-  addMsg(v,true);i.value='';const q=v.toLowerCase();
-  if(q.match(/brul|fum|etincel/)) return addMsg("🚨 <strong>DANGER :</strong> Coupez le disjoncteur général au tableau électrique immédiatement !",false);
-  if(q.match(/wc|toilette|chasse|cuvette/)) { filterCategory('water'); return addMsg("🚽 <strong>Urgence WC / Chasse d'eau :</strong> Fermez tout de suite le petit robinet d'arrivée d'eau situé sur le côté gauche ou droit du réservoir. <em>(Notre fiche complète WC arrive très bientôt !)</em>",false); }
-  if(q.match(/chauffe-eau|cumulus|ballon/)) { filterCategory('water'); return addMsg("🔥 <strong>Urgence Chauffe-eau :</strong> Coupez l'arrivée d'eau froide sur le groupe de sécurité sous le ballon et coupez son fusible au tableau électrique.",false); }
-  if(q.match(/prise|interrupteur|lumiere|ampoule/)) { filterCategory('elec'); return addMsg("🔌 <strong>Problème de prise ou lumière :</strong> Vérifiez si une manette est baissée au tableau électrique. Suivez notre guide : <a href='disjoncteur-saute.html'>Vérifier le disjoncteur →</a>",false); }
-  if(q.match(/eau|fuit|evier|robinet|tuyau|siphon|flexible/)) return diagStep('eau');
-  if(q.match(/elec|courant|disjoncteur|noir|panne/)) return diagStep('elec');
-  addMsg("Pouvez-vous préciser s'il s'agit d'un problème d'<strong>eau</strong> ou d'<strong>électricité</strong> ?<div class='ai-quick-btns'><button onclick=\"diagStep('eau')\">💧 Eau / Fuite</button><button onclick=\"diagStep('elec')\">⚡ Électricité</button></div>",false);
-}
+function handleUserMessage(){const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;addMsg(v,true);i.value='';const q=v.toLowerCase();if(q.match(/brul|fum|etincel/))return addMsg("🚨 Coupez le disjoncteur général !",false);if(q.match(/wc|toilet|chasse/))return addMsg("🚽 Fermez le petit robinet du réservoir : <a href='wc-fuit.html'>Réparer un WC →</a>",false);diagStep(q.match(/eau|fuit|evier|robinet|tuyau/)?'eau':'elec');}
 </script>
-
-
 </body>
 </html>
