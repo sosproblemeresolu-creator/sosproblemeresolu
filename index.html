@@ -186,6 +186,7 @@
 <div class="card elec"><div><span class="tag elec">⚡ ÉLECTRICITÉ • EAU CHAUDE</span><h3>Chauffe-eau qui ne chauffe plus</h3><p>Plus d'eau chaude ? Testez la marche forcée et réarmez la sécurité du ballon en 10 minutes.</p></div><a href="chauffe-eau-ne-chauffe-plus.html">Voir la solution →</a></div>
 
     <div class="card water"><div><span class="tag water">💧 PLOMBERIE • WC</span><h3>WC qui fuit : chasse d'eau qui coule</h3><p>Réparez le flotteur ou le joint en 15 minutes.</p></div><a href="wc-fuit.html">Voir la solution →</a></div>
+<div class="card water"><div><span class="tag water">💧 PLOMBERIE • CANALISATION</span><h3>Évier ou lavabo bouché</h3><p>L'eau stagne ? Débouchez facilement avec la ventouse ou le nettoyage du siphon en 15 minutes.</p></div><a href="evier-bouche.html">Voir la solution →</a></div>
 
     <div class="card water">
         <div>
@@ -231,13 +232,15 @@
     </footer>
 
 <script>
-const db={eau:{q:"Où est la fuite ?",o:[["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},elec:{q:"Quel souci électrique ?",o:[["Disjoncteur saute","disjoncteur-saute.html"],["Prise HS","prise-ne-marche-plus.html"],["Chauffe-eau","chauffe-eau-ne-chauffe-plus.html"]]}
+const db={eau:{q:"Où est le souci d'eau ?",o:[["Évier bouché","evier-bouche.html"],["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},
+elec:{q:"Quel souci électrique ?",o:[["Disjoncteur saute","disjoncteur-saute.html"],["Prise HS","prise-ne-marche-plus.html"],["Chauffe-eau","chauffe-eau-ne-chauffe-plus.html"]]}
 
 function filterCategory(c){document.querySelectorAll('.card').forEach(e=>e.style.display=(c==='all'||e.classList.contains(c))?'flex':'none');document.getElementById('resetBtn').style.display=(c==='all')?'none':'block';}
 function addMsg(h,u){const b=document.getElementById('chatMessages');b.innerHTML+=`<div class="msg ${u?'msg-user':'msg-bot'}">${h}</div>`;b.scrollTop=b.scrollHeight;}
 function diagStep(k){filterCategory(k);const d=db[k];addMsg(`${d.q}<div class="ai-quick-btns">${d.o.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]} →</button>`).join('')}</div>`,false);}
 function sendQuick(t){document.getElementById('userInput').value=t;handleUserMessage();}
-function handleUserMessage(){const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;addMsg(v,true);i.value='';const q=v.toLowerCase();if(q.match(/brul|fum|etincel/))return addMsg("🚨 Coupez le disjoncteur général !",false);if(q.match(/wc|toilet|chasse/))return addMsg("🚽 Fermez le petit robinet du réservoir : <a href='wc-fuit.html'>Réparer un WC →</a>",false);diagStep(q.match(/eau|fuit|evier|robinet|tuyau/)?'eau':'elec');}
+function handleUserMessage(){const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;addMsg(v,true);i.value='';const q=v.toLowerCase();if(q.match(/brul|fum|etincel/))return addMsg("🚨 Coupez le disjoncteur général !",false);if(q.match(/wc|toilet|chasse/))return addMsg("🚽 Fermez le petit robinet du réservoir : <a href='wc-fuit.html'>Réparer un WC →</a>",false);diagStep(q.match(/eau|fuit|evier|robinet|tuyau|bouch/)?'eau':'elec');
+}
 </script>
 </body>
 </html>
