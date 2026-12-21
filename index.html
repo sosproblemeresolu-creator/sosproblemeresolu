@@ -181,7 +181,7 @@
         <div class="section-heading">📋 Nos fiches de dépannage pas à pas</div>
 
         <!-- FICHES SOLUTIONS -->
-    <div class="solutions-grid" id="cardsContainer">
+    <div class="solutions-grid" id="cardsContainer" style="display: none;">
 <div class="card elec"><div><span class="tag elec">⚡ ÉLECTRICITÉ • PRISE</span><h3>Prise électrique qui ne marche plus</h3><p>Testez la prise, vérifiez le tableau et rebranchez un fil desserré en toute sécurité.</p></div><a href="prise-ne-marche-plus.html">Voir la solution →</a></div>
 <div class="card elec"><div><span class="tag elec">⚡ ÉLECTRICITÉ • EAU CHAUDE</span><h3>Chauffe-eau qui ne chauffe plus</h3><p>Plus d'eau chaude ? Testez la marche forcée et réarmez la sécurité du ballon en 10 minutes.</p></div><a href="chauffe-eau-ne-chauffe-plus.html">Voir la solution →</a></div>
 
@@ -232,14 +232,28 @@
     </footer>
 
 <script>
-const db={eau:{q:"Où est le souci d'eau ?",o:[["Évier bouché","evier-bouche.html"],["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},
-elec:{q:"Quel souci électrique ?",o:[["Disjoncteur saute","disjoncteur-saute.html"],["Prise HS","prise-ne-marche-plus.html"],["Chauffe-eau","chauffe-eau-ne-chauffe-plus.html"]]}
-
-function filterCategory(c){document.querySelectorAll('.card').forEach(e=>e.style.display=(c==='all'||e.classList.contains(c))?'flex':'none');document.getElementById('resetBtn').style.display=(c==='all')?'none':'block';}
+const db={
+  eau:{q:"Où est le souci d'eau ?",o:[["Évier bouché","evier-bouche.html"],["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},
+  elec:{q:"Quel souci électrique ?",o:[["Disjoncteur saute","disjoncteur-saute.html"],["Prise HS","prise-ne-marche-plus.html"],["Chauffe-eau","chauffe-eau-ne-chauffe-plus.html"]]}
+};
+function filterCategory(c){
+  const grid = document.getElementById('cardsContainer');
+  grid.style.display = (c === 'none') ? 'none' : 'grid';
+  document.querySelectorAll('.card').forEach(e => e.style.display = (c === 'all' || e.classList.contains(c)) ? 'flex' : 'none');
+  document.getElementById('resetBtn').style.display = (c === 'none') ? 'none' : 'block';
+  if(c !== 'none') grid.scrollIntoView({behavior: 'smooth'});
+}
 function addMsg(h,u){const b=document.getElementById('chatMessages');b.innerHTML+=`<div class="msg ${u?'msg-user':'msg-bot'}">${h}</div>`;b.scrollTop=b.scrollHeight;}
 function diagStep(k){filterCategory(k);const d=db[k];addMsg(`${d.q}<div class="ai-quick-btns">${d.o.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]} →</button>`).join('')}</div>`,false);}
 function sendQuick(t){document.getElementById('userInput').value=t;handleUserMessage();}
-function handleUserMessage(){const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;addMsg(v,true);i.value='';const q=v.toLowerCase();if(q.match(/brul|fum|etincel/))return addMsg("🚨 Coupez le disjoncteur général !",false);if(q.match(/wc|toilet|chasse/))return addMsg("🚽 Fermez le petit robinet du réservoir : <a href='wc-fuit.html'>Réparer un WC →</a>",false);diagStep(q.match(/eau|fuit|evier|robinet|tuyau|bouch/)?'eau':'elec');
+function handleUserMessage(){
+  const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;
+  addMsg(v,true);i.value='';const q=v.toLowerCase();
+  if(q.match(/brul|fum|etincel/))return addMsg("🚨 Coupez le disjoncteur général immédiatement !",false);
+  if(q.match(/wc|toilet|chasse/))return addMsg("🚽 Fermez le petit robinet du réservoir : <a href='wc-fuit.html'>Réparer un WC →</a>",false);
+  if(q.match(/chauffe-eau|cumulus|ballon/))return addMsg("🔥 Testez la marche forcée au tableau : <a href='chauffe-eau-ne-chauffe-plus.html'>Chauffe-eau en panne →</a>",false);
+  if(q.match(/prise|interrupteur/))return addMsg("🔌 Vérifiez le tableau et la prise : <a href='prise-ne-marche-plus.html'>Prise qui ne marche plus →</a>",false);
+  diagStep(q.match(/eau|fuit|evier|robinet|tuyau|bouch/)?'eau':'elec');
 }
 </script>
 </body>
