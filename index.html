@@ -223,56 +223,14 @@
         <p>&copy; 2026 <strong>SOS Problème Résolu</strong> - Dépannage Maison | <a href="mentions-legales.html">Mentions Légales & Confidentialité</a></p>
     </footer>
 
-    <script>
-        function filterCategory(cat) {
-            let cards = document.querySelectorAll('.card');
-            let resetBtn = document.getElementById('resetBtn');
-            cards.forEach(card => {
-                if (cat === 'all' || card.classList.contains(cat)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-            resetBtn.style.display = (cat === 'all') ? 'none' : 'block';
-        }
+<script>
+const db={eau:{q:"Où est la fuite ?",o:[["Siphon","fuite-evier.html"],["Flexible","flexible-robinet.html"],["Robinet","robinet-goutte.html"]]},elec:{q:"Quel souci électrique ?",o:[["Disjoncteur","disjoncteur-saute.html"],["Urgence","disjoncteur-saute.html"]]}};
+function filterCategory(c){document.querySelectorAll('.card').forEach(e=>e.style.display=(c==='all'||e.classList.contains(c))?'flex':'none');document.getElementById('resetBtn').style.display=(c==='all')?'none':'block';}
+function addMsg(h,u){const b=document.getElementById('chatMessages');b.innerHTML+=`<div class="msg ${u?'msg-user':'msg-bot'}">${h}</div>`;b.scrollTop=b.scrollHeight;}
+function diagStep(k){filterCategory(k);const d=db[k];addMsg(`${d.q}<div class="ai-quick-btns">${d.o.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]} →</button>`).join('')}</div>`,false);}
+function sendQuick(t){document.getElementById('userInput').value=t;handleUserMessage();}
+function handleUserMessage(){const i=document.getElementById('userInput'),v=i.value.trim();if(!v)return;addMsg(v,true);i.value='';const q=v.toLowerCase();if(q.match(/brul|fum|etincel/))return addMsg("🚨 Coupez le compteur général immédiatement !",false);diagStep(q.match(/eau|fuit|evier|robinet|tuyau/)?'eau':'elec');}
+</script>
 
-        function sendQuick(text) {
-            document.getElementById('userInput').value = text;
-            handleUserMessage();
-        }
-
-        function handleUserMessage() {
-            let input = document.getElementById('userInput');
-            let text = input.value.trim();
-            if (!text) return;
-
-            let chat = document.getElementById('chatMessages');
-            chat.innerHTML += `<div class="msg msg-user">${text}</div>`;
-            input.value = '';
-
-            let lower = text.toLowerCase();
-            let reply = '';
-
-            if (lower.includes('brûlé') || lower.includes('brule') || lower.includes('fumée') || lower.includes('étincelle')) {
-                reply = `<strong>🚨 DANGER IMMÉDIAT :</strong> Coupez tout de suite le disjoncteur général au tableau électrique, ne touchez à rien et appelez un électricien ou les pompiers en cas de fumée.`;
-            } else if (lower.includes('flexible') || lower.includes('tressé')) {
-                reply = `<strong>💧 Diagnostic Plomberie :</strong> Si l'eau coule le long des petits tuyaux métalliques sous l'évier, il faut changer le flexible. Suivez ce guide : <a href="flexible-robinet.html">Changer un flexible de robinet →</a>`;
-            } else if (lower.includes('robinet') || lower.includes('goutte') || lower.includes('mitigeur')) {
-                reply = `<strong>🚰 Diagnostic Robinetterie :</strong> C'est souvent la cartouche ou un joint clapet usé. Voici comment réparer sans changer le robinet : <a href="robinet-goutte.html">Réparer un robinet qui goutte →</a>`;
-            } else if (lower.includes('fuite') || lower.includes('eau') || lower.includes('évier') || lower.includes('evier') || lower.includes('siphon')) {
-                reply = `<strong>💧 Réflexe Urgence Eau :</strong> Placez une bassine sous la fuite et fermez le robinet d'arrêt d'eau. Puis consultez notre fiche complète : <a href="fuite-evier.html">Réparer une fuite sous l'évier →</a>`;
-            } else if (lower.includes('disjoncteur') || lower.includes('courant') || lower.includes('électricité') || lower.includes('electricite') || lower.includes('noir') || lower.includes('prise')) {
-                reply = `<strong>⚡ Diagnostic Électrique :</strong> Ne touchez aucun fil dénudé. Suivez notre méthode étape par étape au tableau électrique pour trouver l'appareil en panne : <a href="disjoncteur-saute.html">Disjoncteur qui saute →</a>`;
-            } else {
-                reply = `Je vous conseille de sélectionner d'abord votre domaine d'urgence avec les <strong>2 gros boutons</strong> ci-dessus (💧 <strong>Urgence Eau</strong> ou ⚡ <strong>Urgence Électricité</strong>) pour afficher toutes nos fiches de dépannage correspondantes.`;
-            }
-
-            setTimeout(() => {
-                chat.innerHTML += `<div class="msg msg-bot">${reply}</div>`;
-                chat.scrollTop = chat.scrollHeight;
-            }, 300);
-        }
-    </script>
 </body>
 </html>
