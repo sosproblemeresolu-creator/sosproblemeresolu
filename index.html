@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SOS Problème Résolu - Dépannage & Urgence Maison</title>
-<meta name="description" content="Dépannage d'urgence à la maison : fuite d'eau, plomberie, panne électrique ou disjoncteur. Trouvez la solution pas à pas.">
+<meta name="description" content="Dépannage d'urgence à la maison : fuite d'eau, plomberie, panne électrique, murs ou fenêtres. Trouvez la solution pas à pas.">
 <style>
 body{font-family:system-ui,sans-serif;background:#f1f5f9;color:#1e293b;margin:0}
 header{background:#0f172a;color:#fff;padding:1.8rem 1rem;text-align:center;border-bottom:4px solid #e11d48}
@@ -16,6 +16,7 @@ header span{color:#fb7185}
 .btn strong{display:block;font-size:1.6rem;margin-top:8px}
 .eau{background:linear-gradient(135deg,#0284c7,#0369a1)}
 .elec{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.bat{background:linear-gradient(135deg,#059669,#047857);width:100%;margin-bottom:25px;padding:28px 20px}
 .chat{background:#fff;border:2px solid #0f172a;border-radius:16px;overflow:hidden;margin-bottom:30px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 .chead{background:#0f172a;color:#fff;padding:14px 20px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
 .clear-btn{background:#334155;color:#fff;border:0;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
@@ -40,16 +41,18 @@ footer a{color:#fff;text-decoration:none}
 <header><h1>🆘 SOS <span>Problème Résolu</span></h1><p>Dépannage & Urgence Maison • Solutions immédiates pas à pas</p></header>
 <div class="wrap">
 <div class="pub">📢 Espace Publicitaire Google AdSense (Haut)</div>
+
 <div class="btns">
 <button class="btn eau" onclick="location.href='urgence-eau.html'"><span style="font-size:3rem">💧</span><strong>URGENCE EAU</strong><span>Fuite, robinet, WC, évier bouché...</span></button>
 <button class="btn elec" onclick="location.href='urgence-electricite.html'"><span style="font-size:3rem">⚡</span><strong>URGENCE ÉLECTRICITÉ</strong><span>Disjoncteur, prise, chauffe-eau...</span></button>
 </div>
+
 <div class="chat">
 <div class="chead">
 <span>🤖 Assistant Diagnostic SOS IA</span>
 <button class="clear-btn" onclick="resetChat()">🗑️ Effacer</button>
 </div>
-<div class="cbody" id="cm"><div class="msg bot"><strong>Bonjour !</strong> Décrivez votre panne ci-dessous (ex : <em>"machine à laver qui fuit"</em>, <em>"radiateur froid"</em>, <em>"plus de courant"</em>) ou cliquez sur un bouton :</div></div>
+<div class="cbody" id="cm"><div class="msg bot"><strong>Bonjour !</strong> Décrivez votre panne ci-dessous (ex : <em>"fuite sous évier"</em>, <em>"radiateur froid"</em>, <em>"fenêtre qui frotte"</em>) ou cliquez sur un bouton :</div></div>
 <div class="qbtns">
 <button onclick="sq('Fuite sous évier')">💧 Fuite évier</button>
 <button onclick="sq('WC qui fuit')">🚽 WC qui fuit</button>
@@ -59,11 +62,15 @@ footer a{color:#fff;text-decoration:none}
 </div>
 <div class="ibar"><input id="ui" placeholder="Écrivez votre problème ici..." onkeypress="if(event.key==='Enter')hm()"><button onclick="hm()">Envoyer</button></div>
 </div>
+
+<button class="btn bat" onclick="location.href='urgence-batiment.html'"><span style="font-size:2.6rem">🧱</span><strong>MURS, PORTES & FENÊTRES</strong><span>Reboucher un trou, régler une fenêtre ou un volet bloqué...</span></button>
+
 <div class="pub">📢 Espace Publicitaire Google AdSense (Bas)</div>
 </div>
 <footer><p>&copy; 2026 SOS Problème Résolu | <a href="mentions-legales.html">Mentions Légales</a></p></footer>
+
 <script>
-const AI_URL = "https://ia-sos.sosproblemeresolu.workers.dev";
+const AI_URL = "https://workers.dev";
 
 function resetChat() {
   document.getElementById('cm').innerHTML = `<div class="msg bot"><strong>Conversation effacée !</strong> Décrivez votre panne et je vous guide étape par étape.</div>`;
@@ -104,10 +111,9 @@ async function hm() {
       .replace(/([a-z0-9-]+\.html)/gi, '<a href="$1">Consulter le guide ($1) →</a>');
     wait.innerHTML = reply;
   } catch (e) {
-    wait.innerHTML = "⚠️ Impossible de joindre l'assistant pour le moment. Utilisez les boutons <strong>Urgence Eau</strong> ou <strong>Urgence Électricité</strong> ci-dessus.";
+    wait.innerHTML = "⚠️ Impossible de joindre l'assistant pour le moment. Utilisez les boutons ci-dessus.";
   }
 }
 </script>
 </body>
 </html>
-
