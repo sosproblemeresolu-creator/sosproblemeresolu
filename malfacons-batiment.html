@@ -53,13 +53,21 @@
 
         <div class="forum-zone" id="discussions">
             <h2>💬 Espace de discussion en direct</h2>
-            <p style="color: #64748b; margin-bottom: 15px;">Laissez votre message ou répondez aux autres membres ci-dessous :</p>
+            <p style="color: #64748b; margin-bottom: 15px;">Laissez votre message, ajoutez une photo ou répondez aux autres membres ci-dessous :</p>
             
-            <!-- ZONE MODULE FORUM (Giscus / Disqus) -->
-            <div id="forum-embed" style="background: #f8fafc; border: 2px dashed #cbd5e1; padding: 25px; text-align: center; border-radius: 8px;">
-                <p><strong>🔌 Module de discussion prêt à être activé</strong></p>
-                <p style="font-size: 0.9rem; color: #64748b;">(Nous allons y brancher votre module gratuit Giscus ou Disqus juste après)</p>
-            </div>
+            <div id="disqus_thread"></div>
+            <script>
+                var disqus_config = function () {
+                    this.page.url = window.location.href;
+                    this.page.identifier = 'forum-malfacons-batiment';
+                };
+                (function() {
+                    var d = document, s = d.createElement('script');
+                    s.src = 'https://disqus.com';
+                    s.setAttribute('data-timestamp', +new Date());
+                    (d.head || d.body).appendChild(s);
+                })();
+            </script>
         </div>
     </div>
 
