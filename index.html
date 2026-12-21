@@ -182,6 +182,7 @@
 
         <!-- FICHES SOLUTIONS -->
     <div class="solutions-grid" id="cardsContainer">
+<div class="card elec"><div><span class="tag elec">⚡ ÉLECTRICITÉ • PRISE</span><h3>Prise électrique qui ne marche plus</h3><p>Testez la prise, vérifiez le tableau et rebranchez un fil desserré en toute sécurité.</p></div><a href="prise-ne-marche-plus.html">Voir la solution →</a></div>
 
     <div class="card water"><div><span class="tag water">💧 PLOMBERIE • WC</span><h3>WC qui fuit : chasse d'eau qui coule</h3><p>Réparez le flotteur ou le joint en 15 minutes.</p></div><a href="wc-fuit.html">Voir la solution →</a></div>
 
@@ -229,7 +230,8 @@
     </footer>
 
 <script>
-const db={eau:{q:"Où est la fuite ?",o:[["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},elec:{q:"Quel souci électrique ?",o:[["Disjoncteur","disjoncteur-saute.html"]]}};
+const db={eau:{q:"Où est la fuite ?",o:[["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},elec:{q:"Quel souci électrique ?",o:[["Disjoncteur saute","disjoncteur-saute.html"],["Prise HS","prise-ne-marche-plus.html"]]}
+
 function filterCategory(c){document.querySelectorAll('.card').forEach(e=>e.style.display=(c==='all'||e.classList.contains(c))?'flex':'none');document.getElementById('resetBtn').style.display=(c==='all')?'none':'block';}
 function addMsg(h,u){const b=document.getElementById('chatMessages');b.innerHTML+=`<div class="msg ${u?'msg-user':'msg-bot'}">${h}</div>`;b.scrollTop=b.scrollHeight;}
 function diagStep(k){filterCategory(k);const d=db[k];addMsg(`${d.q}<div class="ai-quick-btns">${d.o.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]} →</button>`).join('')}</div>`,false);}
