@@ -63,36 +63,51 @@ footer a{color:#fff;text-decoration:none}
 </div>
 <footer><p>&copy; 2026 SOS Problème Résolu | <a href="mentions-legales.html">Mentions Légales</a></p></footer>
 <script>
-const db={
-  eau:{q:"Choisissez votre souci d'eau :",o:[["Évier bouché","evier-bouche.html"],["Siphon évier","fuite-evier.html"],["Flexible métal","flexible-robinet.html"],["Robinet","robinet-goutte.html"],["WC / Chasse","wc-fuit.html"]]},
-  elec:{q:"Choisissez votre souci électrique :",o:[["Disjoncteur saute","disjoncteur-saute.html"],["Prise HS","prise-ne-marche-plus.html"],["Chauffe-eau","chauffe-eau-ne-chauffe-plus.html"]]}
-};
-function resetChat(){
-  document.getElementById('cm').innerHTML=`<div class="msg bot"><strong>Conversation effacée !</strong> Comment puis-je vous aider maintenant ?</div>`;
+const AI_URL = "https://workers.dev";
+
+function resetChat() {
+  document.getElementById('cm').innerHTML = `<div class="msg bot"><strong>Conversation effacée !</strong> Décrivez votre panne et je vous guide étape par étape.</div>`;
 }
-function am(h,u){const b=document.getElementById('cm');b.innerHTML+=`<div class="msg ${u?'usr':'bot'}">${h}</div>`;b.scrollTop=b.scrollHeight;}
-function ds(k){const d=db[k];am(`${d.q}<div class="qbtns" style="margin-top:8px">${d.o.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]} →</button>`).join('')}</div>`,false);}
-function sq(t){document.getElementById('ui').value=t;hm();}
-function hm(){
-  const i=document.getElementById('ui'),v=i.value.trim();if(!v)return;
-  am(v,true);i.value='';const q=v.toLowerCase();
-  if(q.match(/gaz|odeur suspecte/))return am("🚨 <strong>URGENCE GAZ :</strong> N'allumez aucune lumière ni flamme, ouvrez les fenêtres, sortez et appelez le <strong>0 800 47 33 33</strong> (Urgence Gaz).",false);
-  if(q.match(/brul|fum|etincel/))return am("🚨 <strong>DANGER ÉLECTRIQUE :</strong> Coupez le disjoncteur général au tableau immédiatement et n'y touchez plus !",false);
-  if(q.match(/lave-linge|machine a laver|lave-vaisselle/))return am("🧺 <strong>Fuite électroménager :</strong> Débranchez la prise électrique de l'appareil (mains sèches), fermez le petit robinet mural d'arrivée d'eau de la machine et vérifiez le filtre de vidange en bas.",false);
-  if(q.match(/radiateur|chauffage/))return am("❄️ <strong>Radiateur froid :</strong> S'il est à eau chaude, purgez l'air avec la petite vis en haut du radiateur. S'il est électrique, vérifiez son disjoncteur au tableau ou le bouton marche/arrêt sur le côté.",false);
-  if(q.match(/ampoule|lumiere|clignote|plafonnier/))return am("💡 <strong>Éclairage en panne :</strong> Coupez l'interrupteur, testez avec une ampoule neuve et vérifiez le disjoncteur éclairage (10A) au tableau électrique.",false);
-  if(q.match(/wc|toilet|chasse|cuvette/))return am("🚽 <strong>Urgence WC :</strong> Fermez le petit robinet sur le côté du réservoir, puis suivez notre guide : <a href='wc-fuit.html'>Réparer un WC qui fuit →</a>",false);
-  if(q.match(/chauffe|cumulus|ballon/))return am("🔥 <strong>Plus d'eau chaude :</strong> Testez la marche forcée au tableau électrique : <a href='chauffe-eau-ne-chauffe-plus.html'>Chauffe-eau en panne →</a>",false);
-  if(q.match(/prise|interrupteur/))return am("🔌 <strong>Prise ou interrupteur HS :</strong> Suivez notre guide pas à pas : <a href='prise-ne-marche-plus.html'>Réparer une prise →</a>",false);
-  if(q.match(/bouch|evacue|stagne/))return am("🪠 <strong>Canalisation bouchée :</strong> Suivez nos 3 méthodes rapides : <a href='evier-bouche.html'>Déboucher un évier →</a>",false);
-  if(q.match(/flexible|tresse/))return am("🔧 <strong>Flexible percé :</strong> Fermez l'arrivée d'eau et consultez : <a href='flexible-robinet.html'>Changer un flexible →</a>",false);
-  if(q.match(/robinet|goutte|mitigeur/))return am("🚰 <strong>Robinet qui goutte :</strong> Consultez notre guide : <a href='robinet-goutte.html'>Réparer un robinet →</a>",false);
-  if(q.match(/siphon|evier|lavabo/))return am("💧 <strong>Fuite sous évier :</strong> Placez une bassine et consultez : <a href='fuite-evier.html'>Stopper une fuite sous l'évier →</a>",false);
-  if(q.match(/disjoncteur|courant|noir|saute/))return am("⚡ <strong>Coupure de courant :</strong> Isolez l'appareil fautif avec notre guide : <a href='disjoncteur-saute.html'>Disjoncteur qui saute →</a>",false);
-  if(q.match(/eau|fuit|tuyau/))return ds('eau');
-  if(q.match(/elec|panne/))return ds('elec');
-  am("Précisez si votre panne concerne l'<strong>eau</strong> ou l'<strong>électricité</strong> :<div class='qbtns' style='margin-top:8px'><button onclick=\"ds('eau')\">💧 Urgence Eau</button><button onclick=\"ds('elec')\">⚡ Urgence Électricité</button></div>",false);
+
+function am(h, u) {
+  const b = document.getElementById('cm');
+  const d = document.createElement('div');
+  d.className = `msg ${u ? 'usr' : 'bot'}`;
+  d.innerHTML = h;
+  b.appendChild(d);
+  b.scrollTop = b.scrollHeight;
+  return d;
+}
+
+function sq(t) {
+  document.getElementById('ui').value = t;
+  hm();
+}
+
+async function hm() {
+  const i = document.getElementById('ui');
+  const v = i.value.trim();
+  if (!v) return;
+  am(v, true);
+  i.value = '';
+  const wait = am("⏳ <em>Analyse de votre panne en cours...</em>", false);
+
+  try {
+    const res = await fetch(AI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: v })
+    });
+    const data = await res.json();
+    let reply = (data.reply || "Pouvez-vous préciser votre problème ?")
+      .replace(/\n/g, '<br>')
+      .replace(/([a-z0-9-]+\.html)/gi, '<a href="$1">Consulter le guide ($1) →</a>');
+    wait.innerHTML = reply;
+  } catch (e) {
+    wait.innerHTML = "⚠️ Impossible de joindre l'assistant pour le moment. Utilisez les boutons <strong>Urgence Eau</strong> ou <strong>Urgence Électricité</strong> ci-dessus.";
+  }
 }
 </script>
 </body>
 </html>
+
