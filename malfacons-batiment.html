@@ -55,19 +55,21 @@
             <h2>💬 Espace de discussion en direct</h2>
             <p style="color: #64748b; margin-bottom: 15px;">Laissez votre message, ajoutez une photo ou répondez aux autres membres ci-dessous :</p>
             
-            <div id="disqus_thread"></div>
-            <script>
-                var disqus_config = function () {
-                    this.page.url = window.location.href;
-                    this.page.identifier = 'forum-malfacons-batiment';
-                };
-                (function() {
-                    var d = document, s = d.createElement('script');
-                    s.src = 'https://disqus.com';
-                    s.setAttribute('data-timestamp', +new Date());
-                    (d.head || d.body).appendChild(s);
-                })();
-            </script>
+   <div id="disqus_thread"></div>
+<script>
+    var disqus_config = function () {
+        this.page.url = window.location.href;
+        this.page.identifier = 'forum-malfacons-batiment';
+    };
+    (function() {
+        var d = document, s = d.createElement('script');
+        var sousDomaine = 'sos-probleme-resolu';
+        s.src = 'https://' + sousDomaine + 'about:sanitized';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+
         </div>
     </div>
 
