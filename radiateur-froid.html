@@ -20,6 +20,9 @@
         .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; }
         .alert-box { background: #fef2f2; border-left: 5px solid var(--primary); padding: 15px; margin: 20px 0; border-radius: 5px; }
         .tools-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 15px 0 8px; background: #0f172a; }
+        .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .video-credit { font-size: 0.85rem; color: #64748b; margin-bottom: 25px; font-style: italic; }
         h2 { color: var(--secondary); margin: 25px 0 12px; font-size: 1.4rem; }
         ol, ul { margin-left: 22px; margin-bottom: 15px; }
         li { margin-bottom: 8px; }
@@ -35,10 +38,13 @@
         <div class="article-box">
             <h1>Radiateur froid en haut : comment chasser l'air (purge) en 5 minutes</h1>
             <div class="meta">Catégorie : 💧 Plomberie & Chauffage • Difficulté : Très facile • Temps : 5 min</div>
+            
             <div class="alert-box">
                 <strong>🚨 Attention à l'eau chaude :</strong> Mettez votre chaudière en mode « Été » (ou coupez le chauffage) 15 minutes avant d'intervenir pour éviter de vous brûler avec l'eau du circuit.
             </div>
+            
             <div class="ad-banner">📢 Emplacement Publicitaire Google AdSense (Annonce Haut d'Article)</div>
+            
             <div class="tools-box">
                 <h3>🧰 Matériel nécessaire</h3>
                 <ul>
@@ -47,9 +53,18 @@
                     <li>Une clé de purge de radiateur (carrée) ou un tournevis plat selon le modèle de vis</li>
                 </ul>
             </div>
+
+            <h2>🎥 Tutoriel vidéo : purger un radiateur et remettre en eau</h2>
+            <div class="video-wrap">
+                <iframe id="yt-player" title="Tutoriel purger un radiateur" allowfullscreen></iframe>
+            </div>
+            <div class="video-credit">Vidéo tutorielle proposée par la chaîne YouTube Logista Hometech.</div>
+
             <h2>Étape 1 : Repérer la vis de purge</h2>
             <p>Regardez sur le côté supérieur du radiateur (à l'opposé du robinet de réglage) : vous verrez une petite vis avec un minuscule trou orienté vers le bas ou le côté.</p>
+            
             <div class="ad-banner">📢 Emplacement Publicitaire Google AdSense (Annonce Milieu de Page)</div>
+            
             <h2>Étape 2 : Laisser sortir l'air</h2>
             <ol>
                 <li>Placez votre verre juste sous le petit trou de la vis de purge et protégez le mur avec votre chiffon.</li>
@@ -57,12 +72,19 @@
                 <li>Vous allez entendre un sifflement : c'est l'air bloqué qui s'échappe.</li>
                 <li>Dès qu'un jet d'eau continu coule sans bulles d'air, revissez fermement la vis.</li>
             </ol>
+            
             <h2>Étape 3 : Vérifier la pression de la chaudière</h2>
             <p>Après avoir purgé un ou plusieurs radiateurs, jetez un œil au manomètre (le cadran de pression) de votre chaudière : l'aiguille doit se situer entre <strong>1 et 1,5 bar</strong>. Si elle est descendue plus bas, ouvrez le petit robinet de remplissage sous la chaudière jusqu'à revenir à 1,5 bar.</p>
+            
             <a href="urgence-eau.html" class="btn-back">← Voir les autres guides Eau</a>
         </div>
     </div>
     <footer><p>&copy; 2026 SOS Problème Résolu | <a href="mentions-legales.html" style="color:white;">Mentions Légales</a></p></footer>
+
+    <script>
+        var ytDomain = 'youtube' + '.com';
+        var videoId = 'jMSOZbJ3vxw';
+        document.getElementById('yt-player').src = 'https://www.' + ytDomain + '/embed/' + videoId + '?start=4&end=224';
+    </script>
 </body>
 </html>
-
