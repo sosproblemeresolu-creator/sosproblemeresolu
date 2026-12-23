@@ -17,11 +17,12 @@
         .container { max-width: 850px; margin: 25px auto; padding: 0 15px; }
         .article-box { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
         h1 { color: var(--secondary); font-size: 1.9rem; margin-bottom: 10px; }
-        <img src="siphon.jpg" alt="Siphon sous évier" style="width:100%; max-height:350px; object-fit:cover; border-radius:8px; margin:15px 0;">
         .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; }
         .alert-box { background: #fef2f2; border-left: 5px solid var(--primary); padding: 15px; margin: 20px 0; border-radius: 5px; }
         .info-box { background: #eff6ff; border-left: 5px solid #0284c7; padding: 15px; margin: 20px 0; border-radius: 5px; }
         .tools-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 15px 0 25px; background: #0f172a; }
+        .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         h2 { color: var(--secondary); margin: 25px 0 12px; font-size: 1.4rem; }
         ol, ul { margin-left: 22px; margin-bottom: 15px; }
         li { margin-bottom: 8px; }
@@ -37,7 +38,7 @@
     </header>
 
     <nav>
-        <a href="index.html">← Retour à l'accueil</a>
+        <a href="urgence-eau.html">← Retour Urgence Eau</a>
     </nav>
 
     <div class="container">
@@ -60,16 +61,16 @@
 
             <div class="tools-box">
                 <h3>🧰 Matériel nécessaire (coût : moins de 5 €)</h3>
-                <h2>🎥 Tutoriel vidéo : remplacer un siphon en 2 minutes</h2>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 15px 0 25px;">
-    <iframe src="https://youtube.com" title="Tutoriel remplacer un siphon" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen></iframe>
-</div>
-
                 <ul>
                     <li>Une bassine et un chiffon sec</li>
                     <li>Un coffret assortiment de joints plomberie multi-diamètres (ou emportez l'ancien joint au magasin pour prendre exactement le même modèle et diamètre)</li>
                     <li>Une pince multiprise (facultatif, le serrage se fait souvent à la main)</li>
                 </ul>
+            </div>
+
+            <h2>🎥 Tutoriel vidéo : remplacer un siphon en 2 minutes</h2>
+            <div class="video-wrap">
+                <iframe id="yt-player" title="Tutoriel remplacer un siphon" allowfullscreen></iframe>
             </div>
 
             <h2>Étape 1 : Identifier l'origine de la fuite sur le siphon</h2>
@@ -94,13 +95,19 @@
             <h2>Étape 3 : Tester l'étanchéité</h2>
             <p>Rouvrez l'arrivée d'eau, faites couler l'eau chaude pendant 30 secondes et passez un papier essuie-tout sec autour du raccord : s'il reste parfaitement sec, votre problème est résolu !</p>
 
-            <a href="index.html" class="btn-back">← Voir d'autres solutions SOS</a>
+            <a href="urgence-eau.html" class="btn-back">← Voir les autres guides Eau</a>
         </div>
     </div>
 
     <footer>
         <p>&copy; 2026 SOS Problème Résolu - Tous droits réservés | <a href="mentions-legales.html" style="color:white;">Mentions Légales</a></p>
     </footer>
+
+    <script>
+        var ytDomain = 'youtube' + '.com';
+        var videoId = 'b3C_N0XWFvc';
+        document.getElementById('yt-player').src = 'https://www.' + ytDomain + '/embed/' + videoId;
+    </script>
 
 </body>
 </html>
